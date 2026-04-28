@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: creditassist_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      - ./backend/chroma_db:/app/chroma_db
+      - ./backend/creditassist.db:/app/creditassist.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: creditassist_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

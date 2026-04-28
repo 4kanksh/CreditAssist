@@ -1,0 +1,10 @@
+#!/bin/bash
+echo "Deployment script for CreditAssist AI"
+echo "To deploy the frontend to Vercel:"
+echo "1. Install Vercel CLI: npm i -g vercel"
+echo "2. cd frontend && vercel --prod"
+echo ""
+echo "To deploy the backend to Render/Railway:"
+echo "1. Connect GitHub repo to Render/Railway"
+echo "2. Set Start Command: uvicorn main:app --host 0.0.0.0 --port \$PORT"
+echo "3. Add Environment Variable: ANTHROPIC_API_KEY"
